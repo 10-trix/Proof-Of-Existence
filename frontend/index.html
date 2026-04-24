@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof of Existence — Stellar Soroban dApp</title>
+    <meta name="description" content="Store and verify SHA-256 file hashes on the Stellar blockchain using Soroban smart contracts. Immutable proof of existence for any file.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="2" width="24" height="24" rx="6" stroke="url(#logo-grad)" stroke-width="2.5"/>
+                        <path d="M9 14L12.5 17.5L19 11" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="2" y1="2" x2="26" y2="26">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Proof of Existence</span>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                <span>Stellar Testnet</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <h1 class="hero-title">
+                Immutable File Verification
+                <span class="hero-gradient">on Stellar</span>
+            </h1>
+            <p class="hero-subtitle">
+                Store SHA-256 hashes of your files on the Stellar blockchain using Soroban smart contracts. 
+                Prove any file existed at a specific point in time — forever.
+            </p>
+        </section>
+
+        <!-- Configuration Panel -->
+        <section class="config-panel" id="config-section">
+            <div class="config-header" id="config-toggle">
+                <div class="config-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Network Configuration</span>
+                </div>
+                <svg class="config-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </div>
+            <div class="config-body" id="config-body">
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label for="rpc-url">Soroban RPC URL</label>
+                        <input type="text" id="rpc-url" value="https://soroban-testnet.stellar.org" placeholder="https://soroban-testnet.stellar.org">
+                    </div>
+                    <div class="input-group">
+                        <label for="network-passphrase">Network Passphrase</label>
+                        <input type="text" id="network-passphrase" value="Test SDF Network ; September 2015" placeholder="Network passphrase">
+                    </div>
+                    <div class="input-group full-width">
+                        <label for="contract-id">Contract ID</label>
+                        <input type="text" id="contract-id" value="CCNUSX5OS43RFKZDMO4KQJASQS55ZPH3DX5BLWRUMUHUDPVB2AGO66DM" placeholder="C... (paste your deployed contract ID here)">
+                    </div>
+                    <div class="input-group full-width">
+                        <label for="secret-key">Secret Key <span class="label-hint">(Testnet only — never use mainnet keys!)</span></label>
+                        <input type="password" id="secret-key" value="SCUNDY7FYWWCWYAZDAEU5MPKZBGIU62IEEV4GV4RZIJFTSKS3PQF6MOZ" placeholder="S... (your testnet secret key)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            <!-- Store Hash Card -->
+            <section class="card" id="store-card">
+                <div class="card-icon card-icon-store">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Store Hash</h2>
+                <p class="card-desc">Upload a file to compute its SHA-256 hash and register it on-chain as immutable proof.</p>
+
+                <div class="dropzone" id="store-dropzone">
+                    <input type="file" id="store-file-input" hidden>
+                    <div class="dropzone-content">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span class="dropzone-text">Drop a file here or <strong>click to browse</strong></span>
+                        <span class="dropzone-hint">Any file type supported</span>
+                    </div>
+                </div>
+
+                <div class="hash-display" id="store-hash-display" style="display:none;">
+                    <label>SHA-256 Hash</label>
+                    <div class="hash-value" id="store-hash-value"></div>
+                    <div class="file-info" id="store-file-info"></div>
+                </div>
+
+                <button class="btn btn-primary" id="store-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>Register on Blockchain</span>
+                </button>
+
+                <div class="result" id="store-result" style="display:none;"></div>
+            </section>
+
+            <!-- Verify Hash Card -->
+            <section class="card" id="verify-card">
+                <div class="card-icon card-icon-verify">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Verify Hash</h2>
+                <p class="card-desc">Upload a file or paste a hash to check if it has already been registered on-chain.</p>
+
+                <div class="dropzone" id="verify-dropzone">
+                    <input type="file" id="verify-file-input" hidden>
+                    <div class="dropzone-content">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <span class="dropzone-text">Drop a file here or <strong>click to browse</strong></span>
+                        <span class="dropzone-hint">Or paste a hash below</span>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-top: 16px;">
+                    <label for="verify-hash-input">Or Paste SHA-256 Hash</label>
+                    <input type="text" id="verify-hash-input" placeholder="e.g. a1b2c3d4e5f6...">
+                </div>
+
+                <div class="hash-display" id="verify-hash-display" style="display:none;">
+                    <label>SHA-256 Hash</label>
+                    <div class="hash-value" id="verify-hash-value"></div>
+                    <div class="file-info" id="verify-file-info"></div>
+                </div>
+
+                <button class="btn btn-secondary" id="verify-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <span>Verify on Blockchain</span>
+                </button>
+
+                <div class="result" id="verify-result" style="display:none;"></div>
+            </section>
+        </div>
+
+        <!-- How It Works -->
+        <section class="how-it-works" id="how-section">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload File</h3>
+                    <p>Select any file from your device. The file never leaves your browser.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Hash Locally</h3>
+                    <p>SHA-256 hash is computed using Web Crypto API — entirely client-side.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Store / Verify</h3>
+                    <p>The hash is stored or verified on Stellar via a Soroban smart contract.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Immutable Proof</h3>
+                    <p>The on-chain record serves as tamper-proof evidence the file existed.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <p>Built on <strong>Stellar Soroban</strong> · Proof of Existence dApp · Hackathon 2026</p>
+    </footer>
+
+    <!-- Stellar SDK via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/12.3.0/stellar-sdk.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

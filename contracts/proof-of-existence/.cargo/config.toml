@@ -1,0 +1,3 @@
+[build]
+# Redirect target dir outside OneDrive to avoid file-locking issues during compilation
+target-dir = "C:/Users/asus/.stellar-build/proof-of-existence"
